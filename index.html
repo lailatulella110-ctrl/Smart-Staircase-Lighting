@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Staircase Lighting</title>
+
+<style>
+:root {
+    --navy: #344b8e;
+    --navy-dark: #26396f;
+    --blue: #668bd0;
+    --blue-light: #eaf0fc;
+    --purple: #8065b5;
+    --purple-light: #f0eafb;
+    --orange: #e58b68;
+    --red: #d85e68;
+    --red-light: #fdebed;
+    --bg: #f3f5fa;
+    --white: #fff;
+    --text: #29344d;
+    --muted: #8490a4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* LOGIN */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg,#e9edfa,#f8f5fc);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 390px;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(40,55,100,.1);
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo-icon {
+    width: 75px;
+    height: 75px;
+    background: var(--navy);
+    color: white;
+    border-radius: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto auto 13px;
+}
+
+.stair-logo {
+    width: 49px;
+    height: 49px;
+}
+
+.login-logo h2 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.login-logo p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.login-box label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2ef;
+    border-radius: 9px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: var(--navy);
+}
+
+.login-button {
+    width: 100%;
+    margin-top: 23px;
+    padding: 13px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-error {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.login-hint {
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    margin-top: 16px;
+}
+
+/* SIDEBAR */
+
+.app {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    left: 20px;
+    top: 20px;
+    bottom: 20px;
+    width: 235px;
+    padding: 25px 15px;
+    background: var(--navy-dark);
+    border-radius: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 8px 30px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.13);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-icon .stair-logo {
+    width: 31px;
+    height: 31px;
+}
+
+.brand h2 {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.menu-label {
+    padding: 0 12px;
+    font-size: 10px;
+    color: #c6d0ed;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    color: #e8ecfa;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,.13);
+}
+
+.nav-link.active {
+    background: #f0eafb;
+    color: var(--navy-dark);
+    font-weight: bold;
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.user-sidebar {
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding: 17px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f0eafb;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.user-info strong {
+    font-size: 12px;
+}
+
+.logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout:hover {
+    background: rgba(255,255,255,.13);
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 275px;
+    padding: 27px 30px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.connection-tag {
+    padding: 9px 13px;
+    border-radius: 20px;
+    background: var(--purple-light);
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.date-time {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* CARDS */
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid #e8ebf2;
+    box-shadow: 0 3px 12px rgba(40,55,100,.035);
+}
+
+.status-card {
+    border-top: 4px solid var(--navy);
+}
+
+.status-card.blue {
+    border-top-color: var(--purple);
+}
+
+.status-card.orange {
+    border-top-color: var(--orange);
+}
+
+.status-card.red {
+    border-top-color: var(--red);
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.card-value {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.card-note {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+/* STATUS */
+
+.pill {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pill.on {
+    background: var(--purple-light);
+    color: var(--purple);
+}
+
+.pill.off {
+    background: var(--red-light);
+    color: var(--red);
+}
+
+.pill.connected {
+    background: var(--blue-light);
+    color: var(--navy);
+}
+
+.pill.disconnected {
+    background: var(--red-light);
+    color: var(--red);
+}
+
+/* TOMBOL ON OFF */
+
+.toggle-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    background: #f0f2f7;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.toggle-btn {
+    min-width: 63px;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #8791a5;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.toggle-btn.active-on {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 2px 6px rgba(128,101,181,.2);
+}
+
+.toggle-btn.active-off {
+    background: var(--red);
+    color: white;
+    box-shadow: 0 2px 6px rgba(216,94,104,.2);
+}
+
+.toggle-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* SENSOR */
+
+.sensor-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #f7f8fc;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.sensor-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.sensor-icon {
+    width: 39px;
+    height: 39px;
+    background: var(--blue-light);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.sensor-name {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.sensor-desc {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.sensor-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+/* LAMPU */
+
+.lamp-display {
+    background: #f6f7fb;
+    border-radius: 14px;
+    padding: 24px 15px;
+    text-align: center;
+    transition: .3s;
+}
+
+.bulb-wrap {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    margin: 5px auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e6e9f0;
+    transition: .3s;
+}
+
+.bulb-svg {
+    width: 75px;
+    height: 75px;
+}
+
+.lamp-display h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.lamp-display p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.lamp-controls {
+    margin-top: 20px;
+}
+
+.control-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 17px 0 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.color-list {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.color-choice {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 3px solid white;
+    outline: 1px solid #d7dce8;
+    cursor: pointer;
+}
+
+.color-choice.selected {
+    outline: 3px solid var(--purple);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--purple);
+    cursor: pointer;
+}
+
+.brightness-number {
+    color: var(--purple);
+}
+
+/* TOMBOL UMUM */
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: .85;
+}
+
+.btn-green {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-blue {
+    background: var(--purple);
+    color: white;
+}
+
+.btn-orange {
+    background: var(--orange);
+    color: white;
+}
+
+.btn-red {
+    background: var(--red);
+    color: white;
+}
+
+.btn-light {
+    background: var(--blue-light);
+    color: var(--navy);
+}
+
+.button-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+/* RIWAYAT */
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 4px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+.history-item time {
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 35px 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PENGATURAN */
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.setting-row strong {
+    font-size: 13px;
+}
+
+.setting-row p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.mobile-menu {
+    display: none;
+    border: none;
+    background: var(--navy);
+    color: white;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.overlay {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .status-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        left: -255px;
+        width: 235px;
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        left: 12px;
+    }
+
+    .overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.3);
+        z-index: 8;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px 14px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar-right {
+        display: none;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+}
+
+@media(max-width:450px) {
+    .status-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .card-value {
+        font-size: 19px;
+    }
+
+    .sensor-item {
+        flex-wrap: wrap;
+    }
+
+    .sensor-controls {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toggle-btn {
+        min-width: 55px;
+    }
+
+    .button-row {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGO TANGGA -->
+<svg width="0" height="0" style="position:absolute">
+<symbol id="stairIcon" viewBox="0 0 100 100">
+    <path d="M12 80 H32 V63 H49 V46 H66 V29 H87"
+    fill="none" stroke="currentColor"
+    stroke-width="7" stroke-linejoin="round"
+    stroke-linecap="round"/>
+    <path d="M18 58 Q20 33 45 17"
+    fill="none" stroke="#f2b77e"
+    stroke-width="4" stroke-linecap="round"/>
+    <path d="M36 18 L46 16 L43 27"
+    fill="none" stroke="#f2b77e"
+    stroke-width="4" stroke-linecap="round"/>
+</symbol>
+</svg>
+
+<!-- LOGIN -->
+
+<div class="login-screen" id="loginScreen">
+    <div class="login-box">
+
+        <div class="login-logo">
+            <div class="logo-icon">
+                <svg class="stair-logo">
+                    <use href="#stairIcon"></use>
+                </svg>
+            </div>
+            <h2>Smart Staircase Lighting</h2>
+            <p>IoT Lighting Monitoring System</p>
+        </div>
+
+        <form onsubmit="login(event)">
+            <label>Username</label>
+            <input type="text" id="username"
+            placeholder="Masukkan username" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+            placeholder="Masukkan password" required>
+
+            <button class="login-button" type="submit">
+                LOGIN
+            </button>
+
+            <div class="login-error" id="loginError"></div>
+        </form>
+
+        <div class="login-hint">
+            Demo: username dan password bebas diisi.
+        </div>
+    </div>
+</div>
+
+<!-- APLIKASI -->
+
+<div class="app" id="app">
+
+<div class="overlay" id="overlay"
+onclick="closeSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <svg class="stair-logo">
+                <use href="#stairIcon"></use>
+            </svg>
+        </div>
+        <h2>Smart Staircase<br>Lighting</h2>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+
+    <nav class="nav-menu">
+        <div class="nav-link active"
+        onclick="showPage('dashboard',this)">
+            <span class="nav-icon">▦</span> Dashboard
+        </div>
+
+        <div class="nav-link"
+        onclick="showPage('gerak',this)">
+            <span class="nav-icon">⌁</span> Gerak
+        </div>
+
+        <div class="nav-link"
+        onclick="showPage('lampu',this)">
+            <span class="nav-icon">💡</span> Lampu
+        </div>
+
+        <div class="nav-link"
+        onclick="showPage('riwayat',this)">
+            <span class="nav-icon">▤</span> Riwayat
+        </div>
+
+        <div class="nav-link"
+        onclick="showPage('pengaturan',this)">
+            <span class="nav-icon">⚙</span> Pengaturan
+        </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="user-sidebar">
+            <div class="avatar" id="userAvatar">U</div>
+            <div class="user-info">
+                <strong id="sidebarUsername">User</strong>
+            </div>
+        </div>
+
+        <div class="logout" onclick="logout()">
+            <span class="nav-icon">⇥</span> Logout
+        </div>
+    </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div style="display:flex;align-items:center;gap:13px;">
+        <button class="mobile-menu"
+        onclick="openSidebar()">☰</button>
+
+        <div class="page-heading">
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">
+                Monitoring Smart Staircase Lighting
+            </p>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <span class="connection-tag" id="topConnection">
+            CONNECTED
+        </span>
+        <span class="date-time" id="dateTime"></span>
+    </div>
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="status-grid">
+
+        <div class="card status-card">
+            <div class="card-label">Status Sistem</div>
+            <div class="card-value" id="systemValue">ON</div>
+            <div class="card-note">Kontrol utama</div>
+        </div>
+
+        <div class="card status-card blue">
+            <div class="card-label">Koneksi IoT</div>
+            <div class="card-value" id="connectionValue">
+                CONNECTED
+            </div>
+            <div class="card-note">Koneksi perangkat</div>
+        </div>
+
+        <div class="card status-card orange">
+            <div class="card-label">Sensor Aktif</div>
+            <div class="card-value" id="sensorValue">0 / 2</div>
+            <div class="card-note">Sensor gerak</div>
+        </div>
+
+        <div class="card status-card red">
+            <div class="card-label">Status Lampu</div>
+            <div class="card-value" id="lampValue">OFF</div>
+            <div class="card-note">Lampu tangga</div>
+        </div>
+
+    </div>
+
+    <div class="content-grid">
+
+        <!-- MONITORING SENSOR -->
+
+        <div class="card">
+            <h3 class="panel-title">Monitoring Sensor IR</h3>
+
+            <div class="sensor-item">
+                <div class="sensor-left">
+                    <div class="sensor-icon">⌁</div>
+                    <div>
+                        <div class="sensor-name">Sensor IR 1</div>
+                        <div class="sensor-desc">Area bawah tangga</div>
+                    </div>
+                </div>
+
+                <div class="sensor-controls">
+                    <span class="pill off" id="sensor1Status">OFF</span>
+                    <div class="toggle-group">
+                        <button class="toggle-btn"
+                        id="sensor1On"
+                        onclick="setSensor(1,true)">ON</button>
+                        <button class="toggle-btn"
+                        id="sensor1Off"
+                        onclick="setSensor(1,false)">OFF</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sensor-item">
+                <div class="sensor-left">
+                    <div class="sensor-icon">⌁</div>
+                    <div>
+                        <div class="sensor-name">Sensor IR 2</div>
+                        <div class="sensor-desc">Area atas tangga</div>
+                    </div>
+                </div>
+
+                <div class="sensor-controls">
+                    <span class="pill off" id="sensor2Status">OFF</span>
+                    <div class="toggle-group">
+                        <button class="toggle-btn"
+                        id="sensor2On"
+                        onclick="setSensor(2,true)">ON</button>
+                        <button class="toggle-btn"
+                        id="sensor2Off"
+                        onclick="setSensor(2,false)">OFF</button>
+                    </div>
+                </div>
+            </div>
+
+            <p style="font-size:11px;color:var(--muted);margin-top:14px;">
+                Pilih ON atau OFF secara langsung untuk mengatur
+                masing-masing sensor.
+            </p>
+        </div>
+
+        <!-- MONITORING LAMPU -->
+
+        <div class="card">
+            <h3 class="panel-title">Monitoring Lampu</h3>
+
+            <div class="lamp-display" id="dashboardLamp">
+                <div class="bulb-wrap" id="dashboardBulb">
+                    <svg class="bulb-svg" viewBox="0 0 100 100">
+                        <path d="M50 8 C28 8 16 25 20 45
+                        C22 57 33 64 36 75 L64 75
+                        C67 64 78 57 80 45
+                        C84 25 72 8 50 8Z"
+                        id="dashboardBulbGlass"
+                        fill="#c7d0c9"/>
+                        <path d="M37 79 H63 M39 86 H61 M43 92 H57"
+                        stroke="#748477" stroke-width="5"
+                        stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h3 id="dashboardLampText">LAMP OFF</h3>
+                <p id="dashboardLampDesc">
+                    Lampu dalam keadaan OFF
+                </p>
+            </div>
+
+            <div class="button-row">
+                <div class="toggle-group">
+                    <button class="toggle-btn"
+                    id="dashboardLampOn"
+                    onclick="setLamp(true)">ON</button>
+
+                    <button class="toggle-btn"
+                    id="dashboardLampOff"
+                    onclick="setLamp(false)">OFF</button>
+                </div>
+
+                <button class="btn btn-light"
+                onclick="showPage('lampu')">
+                    Atur Lampu
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- KONTROL SISTEM -->
+
+    <div class="card">
+        <h3 class="panel-title">Kontrol Sistem</h3>
+
+        <div class="setting-row">
+            <div>
+                <strong>Sistem Utama</strong>
+                <p>Aktifkan atau nonaktifkan seluruh sistem</p>
+            </div>
+
+            <div class="toggle-group">
+                <button class="toggle-btn"
+                id="systemOn"
+                onclick="setSystem(true)">ON</button>
+
+                <button class="toggle-btn"
+                id="systemOff"
+                onclick="setSystem(false)">OFF</button>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Koneksi IoT</strong>
+                <p>Pengaturan koneksi perangkat</p>
+            </div>
+
+            <div class="toggle-group">
+                <button class="toggle-btn"
+                id="connectionOn"
+                onclick="setConnection(true)">CONNECTED</button>
+
+                <button class="toggle-btn"
+                id="connectionOff"
+                onclick="setConnection(false)">DISCONNECTED</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- MONITORING GERAK -->
+
+<section class="page" id="gerak">
+
+    <div class="card">
+        <h3 class="panel-title">Monitoring Sensor Gerak</h3>
+
+        <div class="sensor-item">
+            <div class="sensor-left">
+                <div class="sensor-icon">⌁</div>
+                <div>
+                    <div class="sensor-name">Sensor IR 1</div>
+                    <div class="sensor-desc">Posisi bawah tangga</div>
+                </div>
+            </div>
+
+            <div class="sensor-controls">
+                <span class="pill off" id="sensor1Page">OFF</span>
+                <div class="toggle-group">
+                    <button class="toggle-btn"
+                    id="sensor1PageOn"
+                    onclick="setSensor(1,true)">ON</button>
+
+                    <button class="toggle-btn"
+                    id="sensor1PageOff"
+                    onclick="setSensor(1,false)">OFF</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="sensor-item">
+            <div class="sensor-left">
+                <div class="sensor-icon">⌁</div>
+                <div>
+                    <div class="sensor-name">Sensor IR 2</div>
+                    <div class="sensor-desc">Posisi atas tangga</div>
+                </div>
+            </div>
+
+            <div class="sensor-controls">
+                <span class="pill off" id="sensor2Page">OFF</span>
+                <div class="toggle-group">
+                    <button class="toggle-btn"
+                    id="sensor2PageOn"
+                    onclick="setSensor(2,true)">ON</button>
+
+                    <button class="toggle-btn"
+                    id="sensor2PageOff"
+                    onclick="setSensor(2,false)">OFF</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="background:#f7f8fc;padding:15px;border-radius:10px;margin-top:18px;">
+            <strong style="font-size:13px;">Informasi Sensor</strong>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7;">
+                Sensor IR 1 dan Sensor IR 2 dapat diaktifkan
+                atau dinonaktifkan secara terpisah.
+                Jika salah satu sensor ON, lampu otomatis ON.
+                Jika kedua sensor OFF, lampu otomatis OFF.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<!-- MONITORING LAMPU -->
+
+<section class="page" id="lampu">
+
+    <div class="content-grid">
+
+        <div class="card">
+            <h3 class="panel-title">Tampilan Lampu</h3>
+
+            <div class="lamp-display" id="lampPageDisplay">
+                <div class="bulb-wrap" id="lampPageBulb">
+                    <svg class="bulb-svg" viewBox="0 0 100 100">
+                        <path d="M50 8 C28 8 16 25 20 45
+                        C22 57 33 64 36 75 L64 75
+                        C67 64 78 57 80 45
+                        C84 25 72 8 50 8Z"
+                        id="lampPageBulbGlass"
+                        fill="#c7d0c9"/>
+                        <path d="M37 79 H63 M39 86 H61 M43 92 H57"
+                        stroke="#748477" stroke-width="5"
+                        stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h3 id="lampPageText">LAMP OFF</h3>
+                <p id="lampPageDesc">Lampu dalam keadaan OFF</p>
+            </div>
+
+            <div class="control-line">
+                <span>Status Lampu</span>
+                <span class="pill off" id="lampPageStatus">OFF</span>
+            </div>
+
+            <div class="toggle-group" style="width:max-content;margin-top:10px;">
+                <button class="toggle-btn"
+                id="lampPageOn"
+                onclick="setLamp(true)">ON</button>
+
+                <button class="toggle-btn"
+                id="lampPageOff"
+                onclick="setLamp(false)">OFF</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="panel-title">Pengaturan Lampu</h3>
+
+            <div class="control-line">
+                <span>Pilih Warna Lampu</span>
+            </div>
+
+            <div class="color-list">
+                <button class="color-choice selected"
+                style="background:#ffffff"
+                onclick="changeColor('#ffffff',this)"
+                title="Putih"></button>
+
+                <button class="color-choice"
+                style="background:#ffd36b"
+                onclick="changeColor('#ffd36b',this)"
+                title="Kuning"></button>
+
+                <button class="color-choice"
+                style="background:#65a8ee"
+                onclick="changeColor('#65a8ee',this)"
+                title="Biru"></button>
+
+                <button class="color-choice"
+                style="background:#65cb8b"
+                onclick="changeColor('#65cb8b',this)"
+                title="Hijau"></button>
+
+                <button class="color-choice"
+                style="background:#d68ae9"
+                onclick="changeColor('#d68ae9',this)"
+                title="Ungu"></button>
+            </div>
+
+            <div class="control-line" style="margin-top:28px;">
+                <span>Kecerahan</span>
+                <span class="brightness-number"
+                id="brightnessNumber">80%</span>
+            </div>
+
+            <input type="range" min="0" max="100"
+            value="80" id="brightnessSlider"
+            oninput="changeBrightness(this.value)">
+
+            <div class="button-row">
+                <button class="btn btn-light"
+                onclick="changeBrightness(30)">30%</button>
+
+                <button class="btn btn-light"
+                onclick="changeBrightness(60)">60%</button>
+
+                <button class="btn btn-light"
+                onclick="changeBrightness(100)">100%</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- RIWAYAT -->
+
+<section class="page" id="riwayat">
+
+    <div class="card">
+        <div class="button-row"
+        style="margin-top:0;margin-bottom:15px;">
+
+            <h3 class="panel-title" style="margin:0;">
+                Riwayat Aktivitas
+            </h3>
+
+            <button class="btn btn-red"
+            onclick="resetHistory()">
+                Reset Riwayat
+            </button>
+        </div>
+
+        <div id="historyList">
+            <div class="empty-history">
+                Belum ada aktivitas.
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- PENGATURAN -->
+
+<section class="page" id="pengaturan">
+
+    <div class="card">
+        <h3 class="panel-title">Pengaturan Sistem</h3>
+
+        <div class="setting-row">
+            <div>
+                <strong>Status Sistem</strong>
+                <p>Mengatur status utama perangkat</p>
+            </div>
+
+            <div class="toggle-group">
+                <button class="toggle-btn"
+                id="settingSystemOn"
+                onclick="setSystem(true)">ON</button>
+
+                <button class="toggle-btn"
+                id="settingSystemOff"
+                onclick="setSystem(false)">OFF</button>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Koneksi IoT</strong>
+                <p>Mengatur koneksi perangkat</p>
+            </div>
+
+            <div class="toggle-group">
+                <button class="toggle-btn"
+                id="settingConnectionOn"
+                onclick="setConnection(true)">CONNECTED</button>
+
+                <button class="toggle-btn"
+                id="settingConnectionOff"
+                onclick="setConnection(false)">DISCONNECTED</button>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Pengguna</strong>
+                <p id="settingUsername">User</p>
+            </div>
+            <span class="pill connected">LOGIN</span>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Keluar dari Dashboard</strong>
+                <p>Logout dari akun yang sedang digunakan</p>
+            </div>
+            <button class="btn btn-red"
+            onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+/* DATA SISTEM */
+
+let username = "";
+
+let systemOn = true;
+let connectionOn = true;
+
+let sensor1 = false;
+let sensor2 = false;
+
+let lampOn = false;
+
+let lampColor = "#ffffff";
+let brightness = 80;
+
+let historyData = [];
+
+/* LOGIN */
+
+function login(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value;
+
+    if (!name || !pass) {
+        document.getElementById("loginError").innerText =
+        "Username dan password harus diisi.";
+        return;
+    }
+
+    username = name;
+
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("app").style.display = "block";
+
+    document.getElementById("sidebarUsername").innerText = username;
+    document.getElementById("userAvatar").innerText =
+    username.charAt(0).toUpperCase();
+
+    document.getElementById("settingUsername").innerText = username;
+
+    addHistory("Pengguna " + username + " login");
+
+    updateDashboard();
+}
+
+function logout() {
+    if (!confirm("Apakah Anda yakin ingin logout?")) return;
+
+    addHistory("Pengguna " + username + " logout");
+
+    systemOn = false;
+    sensor1 = false;
+    sensor2 = false;
+    lampOn = false;
+
+    document.getElementById("app").style.display = "none";
+    document.getElementById("loginScreen").style.display = "flex";
+
+    document.getElementById("password").value = "";
+    document.getElementById("loginError").innerText = "";
+
+    username = "";
+}
+
+/* NAVIGASI */
+
+const pageTitles = {
+    dashboard: ["Dashboard","Monitoring Smart Staircase Lighting"],
+    gerak: ["Monitoring Gerak","Pemantauan sensor gerak tangga"],
+    lampu: ["Kontrol Lampu","Pengaturan warna dan kecerahan lampu"],
+    riwayat: ["Riwayat","Catatan aktivitas sistem"],
+    pengaturan: ["Pengaturan","Pengaturan sistem dan pengguna"]
+};
+
+function showPage(pageId, element) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    if (element) {
+        element.classList.add("active");
+    } else {
+        document.querySelectorAll(".nav-link").forEach(link => {
+            if (link.getAttribute("onclick").includes(pageId)) {
+                link.classList.add("active");
+            }
+        });
+    }
+
+    document.getElementById("pageTitle").innerText =
+    pageTitles[pageId][0];
+
+    document.getElementById("pageSubtitle").innerText =
+    pageTitles[pageId][1];
+
+    closeSidebar();
+}
+
+function openSidebar() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("overlay").classList.add("show");
+}
+
+function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("overlay").classList.remove("show");
+}
+
+/* KONTROL SISTEM */
+
+function setSystem(value) {
+
+    if (systemOn === value) return;
+
+    systemOn = value;
+
+    if (!systemOn) {
+        sensor1 = false;
+        sensor2 = false;
+        lampOn = false;
+
+        addHistory("Sistem diubah menjadi OFF");
+    } else {
+        addHistory("Sistem diubah menjadi ON");
+    }
+
+    updateDashboard();
+}
+
+/* KONEKSI */
+
+function setConnection(value) {
+
+    if (connectionOn === value) return;
+
+    connectionOn = value;
+
+    if (!connectionOn) {
+        sensor1 = false;
+        sensor2 = false;
+        lampOn = false;
+
+        addHistory("Koneksi IoT DISCONNECTED");
+    } else {
+        addHistory("Koneksi IoT CONNECTED");
+    }
+
+    updateDashboard();
+}
+
+/* SENSOR IR */
+
+function setSensor(number, value) {
+
+    if (!systemOn) {
+        alert("Sistem masih OFF. Aktifkan sistem terlebih dahulu.");
+        return;
+    }
+
+    if (!connectionOn) {
+        alert("Koneksi masih DISCONNECTED.");
+        return;
+    }
+
+    if (number === 1) {
+
+        if (sensor1 === value) return;
+
+        sensor1 = value;
+
+        addHistory("Sensor IR 1 diubah menjadi " +
+        (value ? "ON" : "OFF"));
+
+    } else {
+
+        if (sensor2 === value) return;
+
+        sensor2 = value;
+
+        addHistory("Sensor IR 2 diubah menjadi " +
+        (value ? "ON" : "OFF"));
+    }
+
+    /*
+       OTOMATISASI LAMPU:
+       Salah satu sensor ON = lampu ON.
+       Kedua sensor OFF = lampu OFF.
+    */
+
+    const newLampState = sensor1 || sensor2;
+
+    if (lampOn !== newLampState) {
+        lampOn = newLampState;
+
+        addHistory(
+            "Lampu otomatis " + (lampOn ? "ON" : "OFF") +
+            " berdasarkan sensor"
+        );
+    }
+
+    updateDashboard();
+}
+
+/* KONTROL LAMPU */
+
+function setLamp(value) {
+
+    if (!systemOn) {
+        alert("Sistem masih OFF. Aktifkan sistem terlebih dahulu.");
+        return;
+    }
+
+    if (!connectionOn) {
+        alert("Koneksi masih DISCONNECTED.");
+        return;
+    }
+
+    /*
+       Jika sensor masih ON, lampu mengikuti sensor.
+       Pengaturan manual hanya bisa dilakukan ketika
+       kedua sensor dalam kondisi OFF.
+    */
+
+    if (sensor1 || sensor2) {
+        alert("Lampu sedang dikontrol sensor IR. Matikan kedua sensor terlebih dahulu untuk mengontrol lampu secara manual.");
+        return;
+    }
+
+    if (lampOn === value) return;
+
+    lampOn = value;
+
+    addHistory("Lampu manual diubah menjadi " +
+    (value ? "ON" : "OFF"));
+
+    updateDashboard();
+}
+
+/* WARNA LAMPU */
+
+function changeColor(color, element) {
+
+    lampColor = color;
+
+    document.querySelectorAll(".color-choice").forEach(button => {
+        button.classList.remove("selected");
+    });
+
+    if (element) element.classList.add("selected");
+
+    addHistory("Warna lampu diubah");
+
+    updateDashboard();
+}
+
+/* KECERAHAN */
+
+function changeBrightness(value) {
+
+    brightness = Number(value);
+
+    document.getElementById("brightnessSlider").value = brightness;
+
+    document.getElementById("brightnessNumber").innerText =
+    brightness + "%";
+
+    updateDashboard();
+
+    addHistory("Kecerahan lampu diubah menjadi " +
+    brightness + "%");
+}
+
+/* WARNA RGB */
+
+function hexToRgba(hex, alpha) {
+
+    const clean = hex.replace("#", "");
+
+    const r = parseInt(clean.substring(0,2),16);
+    const g = parseInt(clean.substring(2,4),16);
+    const b = parseInt(clean.substring(4,6),16);
+
+    return `rgba(${r},${g},${b},${alpha})`;
+}
+
+/* UPDATE TAMPILAN LAMPU */
+
+function updateLampElement(
+    displayId,
+    bulbId,
+    glassId,
+    textId,
+    descId
+) {
+
+    const display = document.getElementById(displayId);
+    const bulb = document.getElementById(bulbId);
+    const glass = document.getElementById(glassId);
+
+    const text = document.getElementById(textId);
+    const desc = document.getElementById(descId);
+
+    const glowColor = hexToRgba(lampColor,.48);
+
+    if (lampOn) {
+
+        display.style.background = hexToRgba(lampColor,.14);
+
+        bulb.style.background = hexToRgba(lampColor,.25);
+
+        bulb.style.boxShadow =
+        "0 0 " + (15 + brightness * .25) +
+        "px " + glowColor;
+
+        glass.setAttribute("fill",lampColor);
+
+        glass.style.opacity = Math.max(.15,brightness/100);
+
+        bulb.style.opacity = Math.max(.25,brightness/100);
+
+    } else {
+
+        display.style.background = "#f6f7fb";
+        bulb.style.background = "#e6e9f0";
+        bulb.style.boxShadow = "none";
+
+        bulb.style.opacity = 1;
+
+        glass.setAttribute("fill","#c7d0c9");
+        glass.style.opacity = 1;
+    }
+
+    text.innerText = lampOn ? "LAMP ON" : "LAMP OFF";
+
+    desc.innerText = lampOn
+        ? "Lampu ON | Kecerahan " + brightness + "%"
+        : "Lampu dalam keadaan OFF";
+}
+
+/* UPDATE STATUS SENSOR */
+
+function updateSensorStatus(
+    statusId,
+    onButtonId,
+    offButtonId,
+    value
+) {
+
+    const status = document.getElementById(statusId);
+    const onButton = document.getElementById(onButtonId);
+    const offButton = document.getElementById(offButtonId);
+
+    status.innerText = value ? "ON" : "OFF";
+    status.className = "pill " + (value ? "on" : "off");
+
+    onButton.classList.toggle("active-on",value);
+    offButton.classList.toggle("active-off",!value);
+
+    onButton.disabled = !systemOn || !connectionOn;
+    offButton.disabled = !systemOn || !connectionOn;
+}
+
+/* UPDATE TOMBOL TOGGLE */
+
+function updateToggle(onId,offId,value) {
+
+    const onButton = document.getElementById(onId);
+    const offButton = document.getElementById(offId);
+
+    onButton.classList.toggle("active-on",value);
+    offButton.classList.toggle("active-off",!value);
+}
+
+/* UPDATE DASHBOARD */
+
+function updateDashboard() {
+
+    // Status utama
+
+    document.getElementById("systemValue").innerText =
+    systemOn ? "ON" : "OFF";
+
+    document.getElementById("connectionValue").innerText =
+    connectionOn ? "CONNECTED" : "DISCONNECTED";
+
+    document.getElementById("topConnection").innerText =
+    connectionOn ? "CONNECTED" : "DISCONNECTED";
+
+    document.getElementById("topConnection").style.background =
+    connectionOn ? "var(--purple-light)" : "var(--red-light)";
+
+    document.getElementById("topConnection").style.color =
+    connectionOn ? "var(--purple)" : "var(--red)";
+
+    document.getElementById("sensorValue").innerText =
+    Number(sensor1) + Number(sensor2) + " / 2";
+
+    document.getElementById("lampValue").innerText =
+    lampOn ? "ON" : "OFF";
+
+    // Sensor dashboard
+
+    updateSensorStatus(
+        "sensor1Status","sensor1On","sensor1Off",sensor1
+    );
+
+    updateSensorStatus(
+        "sensor2Status","sensor2On","sensor2Off",sensor2
+    );
+
+    // Sensor halaman gerak
+
+    updateSensorStatus(
+        "sensor1Page","sensor1PageOn","sensor1PageOff",sensor1
+    );
+
+    updateSensorStatus(
+        "sensor2Page","sensor2PageOn","sensor2PageOff",sensor2
+    );
+
+    // Sistem
+
+    updateToggle("systemOn","systemOff",systemOn);
+
+    updateToggle(
+        "settingSystemOn","settingSystemOff",systemOn
+    );
+
+    // Koneksi
+
+    updateToggle(
+        "connectionOn","connectionOff",connectionOn
+    );
+
+    updateToggle(
+        "settingConnectionOn","settingConnectionOff",connectionOn
+    );
+
+    // Tombol lampu
+
+    updateToggle(
+        "dashboardLampOn","dashboardLampOff",lampOn
+    );
+
+    updateToggle(
+        "lampPageOn","lampPageOff",lampOn
+    );
+
+    // Status lampu halaman lampu
+
+    const lampStatus = document.getElementById("lampPageStatus");
+
+    lampStatus.innerText = lampOn ? "ON" : "OFF";
+    lampStatus.className = "pill " + (lampOn ? "on" : "off");
+
+    // Kecerahan
+
+    document.getElementById("brightnessNumber").innerText =
+    brightness + "%";
+
+    document.getElementById("brightnessSlider").value = brightness;
+
+    // Tampilan lampu
+
+    document.getElementById("dashboardLampText").innerText =
+    lampOn ? "LAMP ON" : "LAMP OFF";
+
+    document.getElementById("lampPageText").innerText =
+    lampOn ? "LAMP ON" : "LAMP OFF";
+
+    updateLampElement(
+        "dashboardLamp",
+        "dashboardBulb",
+        "dashboardBulbGlass",
+        "dashboardLampText",
+        "dashboardLampDesc"
+    );
+
+    updateLampElement(
+        "lampPageDisplay",
+        "lampPageBulb",
+        "lampPageBulbGlass",
+        "lampPageText",
+        "lampPageDesc"
+    );
+
+    // Sinkronisasi status kontrol
+
+    document.getElementById("dashboardLampOn").disabled =
+    !systemOn || !connectionOn || sensor1 || sensor2;
+
+    document.getElementById("dashboardLampOff").disabled =
+    !systemOn || !connectionOn || sensor1 || sensor2;
+
+    document.getElementById("lampPageOn").disabled =
+    !systemOn || !connectionOn || sensor1 || sensor2;
+
+    document.getElementById("lampPageOff").disabled =
+    !systemOn || !connectionOn || sensor1 || sensor2;
+}
+
+/* RIWAYAT */
+
+function addHistory(message) {
+
+    const now = new Date();
+
+    historyData.unshift({
+        message: message,
+        time: now.toLocaleTimeString("id-ID")
+    });
+
+    renderHistory();
+}
+
+function renderHistory() {
+
+    const list = document.getElementById("historyList");
+
+    if (historyData.length === 0) {
+        list.innerHTML =
+        '<div class="empty-history">Belum ada aktivitas.</div>';
+        return;
+    }
+
+    list.innerHTML = "";
+
+    historyData.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const message = document.createElement("span");
+        message.textContent = item.message;
+
+        const time = document.createElement("time");
+        time.textContent = item.time;
+
+        row.appendChild(message);
+        row.appendChild(time);
+
+        list.appendChild(row);
+    });
+}
+
+function resetHistory() {
+
+    if (!confirm("Hapus semua riwayat aktivitas?")) return;
+
+    historyData = [];
+
+    renderHistory();
+}
+
+/* WAKTU */
+
+function updateTime() {
+
+    const now = new Date();
+
+    document.getElementById("dateTime").innerText =
+    now.toLocaleDateString("id-ID",{
+        day:"numeric",
+        month:"short",
+        year:"numeric"
+    }) + " | " + now.toLocaleTimeString("id-ID");
+}
+
+setInterval(updateTime,1000);
+
+updateTime();
+updateDashboard();
+
+</script>
+
+</body>
+</html>
